@@ -414,6 +414,20 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
+      name="androidx.core:core-splashscreen:1.0.1@aar"
+      jars="C:\Users\kandy\.gradle\caches\transforms-4\4949ae015b3ffb72b14b891748040b23\transformed\core-splashscreen-1.0.1\jars\classes.jar"
+      resolved="androidx.core:core-splashscreen:1.0.1"
+      provided="true"
+      folder="C:\Users\kandy\.gradle\caches\transforms-4\4949ae015b3ffb72b14b891748040b23\transformed\core-splashscreen-1.0.1"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
       name="androidx.room:room-common:2.6.1@jar"
       jars="C:\Users\kandy\.gradle\caches\modules-2\files-2.1\androidx.room\room-common\2.6.1\ff1b9580850a9b7eef56554e356628d225785265\room-common-2.6.1.jar"
       resolved="androidx.room:room-common:2.6.1"

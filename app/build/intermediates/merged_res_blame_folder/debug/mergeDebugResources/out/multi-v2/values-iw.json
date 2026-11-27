@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.kandy.pocketguard.app-mergeDebugResources-48:/values-iw/values-iw.xml",
+            "outputFile": "com.kandy.pocketguard.app-mergeDebugResources-49:/values-iw/values-iw.xml",
             "map": [
                 {
                     "source": "C:\\Users\\kandy\\.gradle\\caches\\transforms-4\\27322be4733f9df3896c1019da9465b7\\transformed\\material3-release\\res\\values-iw\\values-iw.xml",

@@ -23,11 +23,11 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.PocketGuard" >
+        android:theme="@style/Theme.PocketGuard.Starting" >
         <activity
             android:name="com.kandy.pocketguard.MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.PocketGuard" >
+            android:theme="@style/Theme.PocketGuard.Starting" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

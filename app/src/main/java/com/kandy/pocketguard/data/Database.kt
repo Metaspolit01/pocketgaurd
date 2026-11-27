@@ -16,15 +16,28 @@ interface TransactionDao {
     fun observeBetween(start: Long, end: Long): Flow<List<Transaction>>
 
     @Insert
-    suspend fun insert(transaction: Transaction)
+    suspend fun insert(transaction: Transaction): Long
 
     @Delete
     suspend fun delete(transaction: Transaction)
 }
 
-@Database(entities = [Transaction::class], version = 1, exportSchema = false)
+@Dao
+interface AccountDao {
+    @Query("SELECT * FROM accounts ORDER BY id ASC")
+    fun observeAll(): Flow<List<Account>>
+
+    @Insert
+    suspend fun insert(account: Account): Long
+
+    @Delete
+    suspend fun delete(account: Account)
+}
+
+@Database(entities = [Transaction::class, Account::class], version = 2, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun transactionDao(): TransactionDao
+    abstract fun accountDao(): AccountDao
 
     companion object {
         @Volatile private var instance: AppDatabase? = null
@@ -35,7 +48,9 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "pocketguard.db"
-                ).build().also { instance = it }
+                )
+                .fallbackToDestructiveMigration()
+                .build().also { instance = it }
             }
     }
 }

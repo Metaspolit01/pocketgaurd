@@ -23,22 +23,25 @@ C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\build.gradle.kts:15: Warning:
 C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\build.gradle.kts:46: Warning: A newer version of androidx.core:core-ktx than 1.13.1 is available: 1.19.1 [GradleDependency]
     implementation("androidx.core:core-ktx:1.13.1")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\build.gradle.kts:47: Warning: A newer version of androidx.activity:activity-compose than 1.9.2 is available: 1.13.0 [GradleDependency]
+C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\build.gradle.kts:47: Warning: A newer version of androidx.core:core-splashscreen than 1.0.1 is available: 1.2.0 [GradleDependency]
+    implementation("androidx.core:core-splashscreen:1.0.1")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\build.gradle.kts:48: Warning: A newer version of androidx.activity:activity-compose than 1.9.2 is available: 1.13.0 [GradleDependency]
     implementation("androidx.activity:activity-compose:1.9.2")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\build.gradle.kts:48: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.8.6 is available: 2.11.1 [GradleDependency]
+C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\build.gradle.kts:49: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.8.6 is available: 2.11.1 [GradleDependency]
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.6")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\build.gradle.kts:49: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.8.6 is available: 2.11.1 [GradleDependency]
+C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\build.gradle.kts:50: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.8.6 is available: 2.11.1 [GradleDependency]
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.6")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\build.gradle.kts:52: Warning: A newer version of androidx.room:room-runtime than 2.6.1 is available: 2.8.5 [GradleDependency]
+C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\build.gradle.kts:53: Warning: A newer version of androidx.room:room-runtime than 2.6.1 is available: 2.8.5 [GradleDependency]
     implementation("androidx.room:room-runtime:$roomVersion")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\build.gradle.kts:53: Warning: A newer version of androidx.room:room-ktx than 2.6.1 is available: 2.8.5 [GradleDependency]
+C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\build.gradle.kts:54: Warning: A newer version of androidx.room:room-ktx than 2.6.1 is available: 2.8.5 [GradleDependency]
     implementation("androidx.room:room-ktx:$roomVersion")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\build.gradle.kts:54: Warning: A newer version of androidx.room:room-compiler than 2.6.1 is available: 2.8.5 [GradleDependency]
+C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\build.gradle.kts:55: Warning: A newer version of androidx.room:room-compiler than 2.6.1 is available: 2.8.5 [GradleDependency]
     ksp("androidx.room:room-compiler:$roomVersion")
         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -49,15 +52,33 @@ C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\build.gradle.kts:54: Warning:
    However, you may simply not be aware that a more recent version is
    available, and that is what this lint check helps find.
 
-C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\src\main\AndroidManifest.xml:4: Warning: Should explicitly set android:icon, there is no default [MissingApplicationIcon]
-    <application
-     ~~~~~~~~~~~
+C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\src\main\res\mipmap-hdpi\ic_launcher_round.png: Warning: Launcher icon used as round icon did not have a circular shape [IconLauncherShape]
+C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\src\main\res\mipmap-mdpi\ic_launcher_round.png: Warning: Launcher icon used as round icon did not have a circular shape [IconLauncherShape]
+C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\src\main\res\mipmap-xhdpi\ic_launcher_round.png: Warning: Launcher icon used as round icon did not have a circular shape [IconLauncherShape]
+C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\src\main\res\mipmap-xxhdpi\ic_launcher_round.png: Warning: Launcher icon used as round icon did not have a circular shape [IconLauncherShape]
+C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\src\main\res\mipmap-xxxhdpi\ic_launcher_round.png: Warning: Launcher icon used as round icon did not have a circular shape [IconLauncherShape]
 
-   Explanation for issues of type "MissingApplicationIcon":
-   You should set an icon for the application as whole because there is no
-   default. This attribute must be set as a reference to a drawable resource
-   containing the image (for example @drawable/icon).
+   Explanation for issues of type "IconLauncherShape":
+   According to the Android Design Guide
+   (https://d.android.com/r/studio-ui/designer/material/iconography) your
+   launcher icons should "use a distinct silhouette", a "three-dimensional,
+   front view, with a slight perspective as if viewed from above, so that
+   users perceive some depth."
 
-   https://developer.android.com/studio/publish/preparing#publishing-configure
+   The unique silhouette implies that your launcher icon should not be a
+   filled square.
 
-0 errors, 9 warnings
+C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\src\main\res\mipmap-hdpi\ic_launcher_round.png: Warning: The following unrelated icon files have identical contents: ic_launcher.png, ic_launcher_round.png [IconDuplicates]
+C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\src\main\res\mipmap-mdpi\ic_launcher_round.png: Warning: The following unrelated icon files have identical contents: ic_launcher.png, ic_launcher_round.png [IconDuplicates]
+C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\src\main\res\mipmap-xhdpi\ic_launcher_round.png: Warning: The following unrelated icon files have identical contents: ic_launcher.png, ic_launcher_round.png [IconDuplicates]
+C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\src\main\res\mipmap-xxhdpi\ic_launcher_round.png: Warning: The following unrelated icon files have identical contents: ic_launcher.png, ic_launcher_round.png [IconDuplicates]
+C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\src\main\res\mipmap-xxxhdpi\ic_launcher_round.png: Warning: The following unrelated icon files have identical contents: ic_launcher.png, ic_launcher_round.png [IconDuplicates]
+
+   Explanation for issues of type "IconDuplicates":
+   If an icon is repeated under different names, you can consolidate and just
+   use one of the icons and delete the others to make your application
+   smaller. However, duplicated icons usually are not intentional and can
+   sometimes point to icons that were accidentally overwritten or accidentally
+   not updated.
+
+0 errors, 19 warnings

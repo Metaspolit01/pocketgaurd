@@ -13,6 +13,7 @@ import androidx.sqlite.db.SupportSQLiteStatement;
 import java.lang.Class;
 import java.lang.Exception;
 import java.lang.IllegalArgumentException;
+import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -41,7 +42,7 @@ public final class TransactionDao_Impl implements TransactionDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR ABORT INTO `transactions` (`id`,`type`,`bucket`,`amount`,`note`,`timestamp`) VALUES (nullif(?, 0),?,?,?,?,?)";
+        return "INSERT OR ABORT INTO `transactions` (`id`,`type`,`bucket`,`amount`,`note`,`accountId`,`timestamp`) VALUES (nullif(?, 0),?,?,?,?,?,?)";
       }
 
       @Override
@@ -56,7 +57,12 @@ public final class TransactionDao_Impl implements TransactionDao {
         }
         statement.bindDouble(4, entity.getAmount());
         statement.bindString(5, entity.getNote());
-        statement.bindLong(6, entity.getTimestamp());
+        if (entity.getAccountId() == null) {
+          statement.bindNull(6);
+        } else {
+          statement.bindLong(6, entity.getAccountId());
+        }
+        statement.bindLong(7, entity.getTimestamp());
       }
     };
     this.__deletionAdapterOfTransaction = new EntityDeletionOrUpdateAdapter<Transaction>(__db) {
@@ -76,16 +82,16 @@ public final class TransactionDao_Impl implements TransactionDao {
 
   @Override
   public Object insert(final Transaction transaction,
-      final Continuation<? super Unit> $completion) {
-    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      final Continuation<? super Long> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Long>() {
       @Override
       @NonNull
-      public Unit call() throws Exception {
+      public Long call() throws Exception {
         __db.beginTransaction();
         try {
-          __insertionAdapterOfTransaction.insert(transaction);
+          final Long _result = __insertionAdapterOfTransaction.insertAndReturnId(transaction);
           __db.setTransactionSuccessful();
-          return Unit.INSTANCE;
+          return _result;
         } finally {
           __db.endTransaction();
         }
@@ -131,6 +137,7 @@ public final class TransactionDao_Impl implements TransactionDao {
           final int _cursorIndexOfBucket = CursorUtil.getColumnIndexOrThrow(_cursor, "bucket");
           final int _cursorIndexOfAmount = CursorUtil.getColumnIndexOrThrow(_cursor, "amount");
           final int _cursorIndexOfNote = CursorUtil.getColumnIndexOrThrow(_cursor, "note");
+          final int _cursorIndexOfAccountId = CursorUtil.getColumnIndexOrThrow(_cursor, "accountId");
           final int _cursorIndexOfTimestamp = CursorUtil.getColumnIndexOrThrow(_cursor, "timestamp");
           final List<Transaction> _result = new ArrayList<Transaction>(_cursor.getCount());
           while (_cursor.moveToNext()) {
@@ -149,9 +156,15 @@ public final class TransactionDao_Impl implements TransactionDao {
             _tmpAmount = _cursor.getDouble(_cursorIndexOfAmount);
             final String _tmpNote;
             _tmpNote = _cursor.getString(_cursorIndexOfNote);
+            final Long _tmpAccountId;
+            if (_cursor.isNull(_cursorIndexOfAccountId)) {
+              _tmpAccountId = null;
+            } else {
+              _tmpAccountId = _cursor.getLong(_cursorIndexOfAccountId);
+            }
             final long _tmpTimestamp;
             _tmpTimestamp = _cursor.getLong(_cursorIndexOfTimestamp);
-            _item = new Transaction(_tmpId,_tmpType,_tmpBucket,_tmpAmount,_tmpNote,_tmpTimestamp);
+            _item = new Transaction(_tmpId,_tmpType,_tmpBucket,_tmpAmount,_tmpNote,_tmpAccountId,_tmpTimestamp);
             _result.add(_item);
           }
           return _result;

@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.kandy.pocketguard.app-mergeReleaseResources-45:/values-is/values-is.xml",
+            "outputFile": "com.kandy.pocketguard.app-mergeReleaseResources-46:/values-is/values-is.xml",
             "map": [
                 {
                     "source": "C:\\Users\\kandy\\.gradle\\caches\\transforms-4\\9b8ca90454cb503f94b55bc70af648fe\\transformed\\foundation-release\\res\\values-is\\values-is.xml",

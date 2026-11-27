@@ -28,10 +28,19 @@ data class RuleRatio(
 
 enum class TxType { INCOME, SPEND }
 
+/** Bank account / Wallet entity */
+@Entity(tableName = "accounts")
+data class Account(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val name: String,
+    val initialBalance: Double = 0.0,
+    val isDefault: Boolean = false
+)
+
 /**
  * One money movement.
- * - INCOME: money coming in (bucket is null). The month's income is split according to the active RuleRatio.
- * - SPEND: money going out of a bucket. For the SAVINGS bucket this means "money saved".
+ * - INCOME: money coming in (bucket is null).
+ * - SPEND: money going out of a bucket.
  */
 @Entity(tableName = "transactions")
 data class Transaction(
@@ -40,5 +49,6 @@ data class Transaction(
     val bucket: Bucket? = null,
     val amount: Double,
     val note: String = "",
+    val accountId: Long? = null,
     val timestamp: Long = System.currentTimeMillis()
 )

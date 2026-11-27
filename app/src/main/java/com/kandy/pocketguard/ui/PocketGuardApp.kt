@@ -40,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.kandy.pocketguard.data.Account
 import com.kandy.pocketguard.data.Bucket
 import com.kandy.pocketguard.data.BucketStatus
 import com.kandy.pocketguard.data.RuleRatio
@@ -62,6 +63,7 @@ fun PocketGuardApp(vm: BudgetViewModel) {
     val canGoForward by vm.canGoForward.collectAsState()
     val ratio by vm.ruleRatio.collectAsState()
     var showSettings by remember { mutableStateOf(false) }
+    var showWallet by remember { mutableStateOf(false) }
     var showAdd by remember { mutableStateOf(false) }
 
     if (showSettings) {
@@ -94,7 +96,7 @@ fun PocketGuardApp(vm: BudgetViewModel) {
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // App Branding Header with Settings Button
+            // App Branding Header with Wallet and Settings Buttons
             item {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -115,32 +117,51 @@ fun PocketGuardApp(vm: BudgetViewModel) {
                             text = "POCKETGUARD",
                             fontFamily = FontFamily.SansSerif,
                             fontWeight = FontWeight.Bold,
-                            fontSize = 16.sp,
-                            letterSpacing = 2.sp,
+                            fontSize = 15.sp,
+                            letterSpacing = 1.5.sp,
                             color = NothingWhite
                         )
                     }
 
-                    // Settings Button
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(NothingSurfaceVariant)
-                            .border(1.dp, NothingBorder, RoundedCornerShape(12.dp))
-                            .clickable { showSettings = true }
-                            .padding(horizontal = 10.dp, vertical = 6.dp)
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        // Customizable Wallet Button
+                        val activeAccount = s.accounts.firstOrNull { it.id == s.selectedAccountId }
+                        val activeAccountName = activeAccount?.name?.uppercase() ?: "ALL WALLETS"
+
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(NothingSurfaceVariant)
+                                .border(1.dp, NothingBorder, RoundedCornerShape(12.dp))
+                                .clickable { showWallet = true }
+                                .padding(horizontal = 10.dp, vertical = 6.dp)
                         ) {
                             Text(
-                                text = "${ratio.needs}/${ratio.wants}/${ratio.savings} RULE ⚙",
+                                text = "👛 $activeAccountName",
                                 fontFamily = FontFamily.SansSerif,
                                 fontWeight = FontWeight.Bold,
                                 style = MaterialTheme.typography.labelSmall,
                                 color = NothingWhite,
-                                letterSpacing = 1.sp
+                                letterSpacing = 0.5.sp
+                            )
+                        }
+
+                        // Rule Settings Button
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(NothingSurfaceVariant)
+                                .border(1.dp, NothingBorder, RoundedCornerShape(12.dp))
+                                .clickable { showSettings = true }
+                                .padding(horizontal = 10.dp, vertical = 6.dp)
+                        ) {
+                            Text(
+                                text = "${ratio.needs}/${ratio.wants}/${ratio.savings} ⚙",
+                                fontFamily = FontFamily.SansSerif,
+                                fontWeight = FontWeight.Bold,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = NothingWhite,
+                                letterSpacing = 0.5.sp
                             )
                         }
                     }
@@ -159,7 +180,11 @@ fun PocketGuardApp(vm: BudgetViewModel) {
 
             // Income Summary Bento Card
             item {
-                IncomeBentoCard(income = s.summary.income, balance = s.summary.balance)
+                IncomeBentoCard(
+                    income = s.summary.income,
+                    balance = s.summary.balance,
+                    accountName = s.accounts.firstOrNull { it.id == s.selectedAccountId }?.name?.uppercase() ?: "ALL BANK ACCOUNTS"
+                )
             }
 
             // Buckets (Needs, Wants, Savings)
@@ -221,7 +246,7 @@ fun PocketGuardApp(vm: BudgetViewModel) {
                             )
                             Spacer(Modifier.height(4.dp))
                             Text(
-                                text = "Tap + ADD to enter income or expenses.\nPocketGuard automatically applies your custom ${ratio.needs}/${ratio.wants}/${ratio.savings} budget split.",
+                                text = "Tap + ADD to enter income or expenses for your selected bank account.",
                                 fontFamily = FontFamily.SansSerif,
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = NothingTextSecondary
@@ -233,20 +258,51 @@ fun PocketGuardApp(vm: BudgetViewModel) {
 
             // Transaction Rows
             items(s.transactions, key = { it.id }) { tx ->
-                TransactionBentoRow(tx, onDelete = { vm.delete(tx) })
+                val accName = s.accounts.firstOrNull { it.id == tx.accountId }?.name?.uppercase()
+                TransactionBentoRow(tx, accountName = accName, onDelete = { vm.delete(tx) })
             }
 
             item { Spacer(Modifier.height(72.dp)) }
         }
     }
 
+    if (showWallet) {
+        state?.let { s ->
+            WalletDialog(
+                accounts = s.accounts,
+                selectedAccountId = s.selectedAccountId,
+                onSelectAccount = { id ->
+                    vm.selectAccount(id)
+                    showWallet = false
+                },
+                onAddAccount = { name ->
+                    vm.addAccount(name)
+                },
+                onDeleteAccount = { acc ->
+                    vm.deleteAccount(acc)
+                },
+                onDismiss = { showWallet = false }
+            )
+        }
+    }
+
     if (showAdd) {
-        NothingAddDialog(
-            ratio = ratio,
-            onDismiss = { showAdd = false },
-            onIncome = { amount, note -> vm.addIncome(amount, note); showAdd = false },
-            onSpend = { bucket, amount, note -> vm.addSpend(bucket, amount, note); showAdd = false }
-        )
+        state?.let { s ->
+            NothingAddDialog(
+                ratio = ratio,
+                accounts = s.accounts,
+                selectedAccountId = s.selectedAccountId,
+                onDismiss = { showAdd = false },
+                onIncome = { amount, note, accountId ->
+                    vm.addIncome(amount, note, accountId)
+                    showAdd = false
+                },
+                onSpend = { bucket, amount, note, accountId ->
+                    vm.addSpend(bucket, amount, note, accountId)
+                    showAdd = false
+                }
+            )
+        }
     }
 }
 
@@ -320,7 +376,7 @@ private fun NothingPillButton(
 }
 
 @Composable
-private fun IncomeBentoCard(income: Double, balance: Double) {
+private fun IncomeBentoCard(income: Double, balance: Double, accountName: String) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -336,11 +392,11 @@ private fun IncomeBentoCard(income: Double, balance: Double) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "INCOME THIS MONTH",
+                    text = "INCOME · $accountName",
                     fontFamily = FontFamily.SansSerif,
                     style = MaterialTheme.typography.labelMedium,
                     color = NothingTextSecondary,
-                    letterSpacing = 1.5.sp,
+                    letterSpacing = 1.2.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Box(
@@ -484,10 +540,15 @@ private fun BucketBentoCard(status: BucketStatus) {
 }
 
 @Composable
-private fun TransactionBentoRow(tx: Transaction, onDelete: () -> Unit) {
+private fun TransactionBentoRow(
+    tx: Transaction,
+    accountName: String?,
+    onDelete: () -> Unit
+) {
     val isIncome = tx.type == TxType.INCOME
     val title = if (isIncome) "INCOME" else tx.bucket?.label?.uppercase() ?: "SPEND"
     val dateStr = SimpleDateFormat("dd MMM", Locale.getDefault()).format(Date(tx.timestamp)).uppercase()
+    val subtitle = if (accountName != null) "$dateStr · 👛 $accountName" else dateStr
 
     Box(
         modifier = Modifier
@@ -523,11 +584,11 @@ private fun TransactionBentoRow(tx: Transaction, onDelete: () -> Unit) {
                         color = NothingWhite
                     )
                     Text(
-                        text = dateStr,
+                        text = subtitle,
                         fontFamily = FontFamily.SansSerif,
                         style = MaterialTheme.typography.labelSmall,
                         color = NothingTextSecondary,
-                        letterSpacing = 1.sp
+                        letterSpacing = 0.5.sp
                     )
                 }
             }
@@ -608,11 +669,14 @@ private sealed interface Kind {
 @Composable
 private fun NothingAddDialog(
     ratio: RuleRatio,
+    accounts: List<Account>,
+    selectedAccountId: Long?,
     onDismiss: () -> Unit,
-    onIncome: (Double, String) -> Unit,
-    onSpend: (Bucket, Double, String) -> Unit
+    onIncome: (Double, String, Long?) -> Unit,
+    onSpend: (Bucket, Double, String, Long?) -> Unit
 ) {
     var kind: Kind by remember { mutableStateOf(Kind.Income) }
+    var chosenAccountId by remember { mutableStateOf(selectedAccountId ?: accounts.firstOrNull()?.id) }
     var amountText by remember { mutableStateOf("") }
     var note by remember { mutableStateOf("") }
     val amount = amountText.toDoubleOrNull()
@@ -645,14 +709,48 @@ private fun NothingAddDialog(
             }
         },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                // Bank Wallet Selector Chip
+                if (accounts.isNotEmpty()) {
+                    Text(
+                        text = "BANK ACCOUNT / WALLET",
+                        fontFamily = FontFamily.SansSerif,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = NothingTextSecondary,
+                        letterSpacing = 1.2.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        accounts.forEach { acc ->
+                            val isSel = chosenAccountId == acc.id
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(if (isSel) NothingWhite else NothingSurface)
+                                    .border(1.dp, if (isSel) NothingWhite else NothingBorder, RoundedCornerShape(12.dp))
+                                    .clickable { chosenAccountId = acc.id }
+                                    .padding(horizontal = 10.dp, vertical = 6.dp)
+                            ) {
+                                Text(
+                                    text = acc.name.uppercase(),
+                                    fontFamily = FontFamily.SansSerif,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 11.sp,
+                                    color = if (isSel) NothingBlack else NothingWhite
+                                )
+                            }
+                        }
+                    }
+                }
+
                 Text(
                     text = "SELECT CATEGORY",
                     fontFamily = FontFamily.SansSerif,
                     style = MaterialTheme.typography.labelSmall,
                     color = NothingTextSecondary,
-                    letterSpacing = 1.5.sp,
-                    fontWeight = FontWeight.SemiBold
+                    letterSpacing = 1.2.sp,
+                    fontWeight = FontWeight.Bold
                 )
 
                 // Category Selectors
@@ -683,8 +781,6 @@ private fun NothingAddDialog(
                         onClick = { kind = Kind.Spend(Bucket.SAVINGS) }
                     )
                 }
-
-                Spacer(Modifier.height(4.dp))
 
                 OutlinedTextField(
                     value = amountText,
@@ -743,8 +839,8 @@ private fun NothingAddDialog(
                     .clickable(enabled = enabled) {
                         val a = amount ?: return@clickable
                         when (val k = kind) {
-                            Kind.Income -> onIncome(a, note.trim())
-                            is Kind.Spend -> onSpend(k.bucket, a, note.trim())
+                            Kind.Income -> onIncome(a, note.trim(), chosenAccountId)
+                            is Kind.Spend -> onSpend(k.bucket, a, note.trim(), chosenAccountId)
                         }
                     }
                     .padding(horizontal = 20.dp, vertical = 10.dp)

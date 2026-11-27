@@ -35,16 +35,16 @@
 24-->C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\src\main\AndroidManifest.xml:7:9-54
 25        android:supportsRtl="true"
 25-->C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\src\main\AndroidManifest.xml:9:9-35
-26        android:theme="@style/Theme.PocketGuard" >
-26-->C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\src\main\AndroidManifest.xml:10:9-49
+26        android:theme="@style/Theme.PocketGuard.Starting" >
+26-->C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\src\main\AndroidManifest.xml:10:9-58
 27        <activity
 27-->C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\src\main\AndroidManifest.xml:11:9-19:20
 28            android:name="com.kandy.pocketguard.MainActivity"
 28-->C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\src\main\AndroidManifest.xml:12:13-41
 29            android:exported="true"
 29-->C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\src\main\AndroidManifest.xml:13:13-36
-30            android:theme="@style/Theme.PocketGuard" >
-30-->C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\src\main\AndroidManifest.xml:14:13-53
+30            android:theme="@style/Theme.PocketGuard.Starting" >
+30-->C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\src\main\AndroidManifest.xml:14:13-62
 31            <intent-filter>
 31-->C:\Users\kandy\Desktop\pocketgaurd\PocketGuard\app\src\main\AndroidManifest.xml:15:13-18:29
 32                <action android:name="android.intent.action.MAIN" />

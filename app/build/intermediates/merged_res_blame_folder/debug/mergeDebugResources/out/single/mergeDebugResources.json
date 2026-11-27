@@ -1,42 +1,42 @@
 [
     {
-        "merged": "com.kandy.pocketguard.app-debug-50:/mipmap-hdpi_ic_launcher_round.png.flat",
-        "source": "com.kandy.pocketguard.app-main-52:/mipmap-hdpi/ic_launcher_round.png"
+        "merged": "com.kandy.pocketguard.app-debug-51:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "com.kandy.pocketguard.app-main-53:/mipmap-mdpi/ic_launcher.png"
     },
     {
-        "merged": "com.kandy.pocketguard.app-debug-50:/mipmap-hdpi_ic_launcher.png.flat",
-        "source": "com.kandy.pocketguard.app-main-52:/mipmap-hdpi/ic_launcher.png"
+        "merged": "com.kandy.pocketguard.app-debug-51:/mipmap-hdpi_ic_launcher_round.png.flat",
+        "source": "com.kandy.pocketguard.app-main-53:/mipmap-hdpi/ic_launcher_round.png"
     },
     {
-        "merged": "com.kandy.pocketguard.app-debug-50:/mipmap-mdpi_ic_launcher.png.flat",
-        "source": "com.kandy.pocketguard.app-main-52:/mipmap-mdpi/ic_launcher.png"
+        "merged": "com.kandy.pocketguard.app-debug-51:/mipmap-xhdpi_ic_launcher_round.png.flat",
+        "source": "com.kandy.pocketguard.app-main-53:/mipmap-xhdpi/ic_launcher_round.png"
     },
     {
-        "merged": "com.kandy.pocketguard.app-debug-50:/mipmap-xhdpi_ic_launcher.png.flat",
-        "source": "com.kandy.pocketguard.app-main-52:/mipmap-xhdpi/ic_launcher.png"
+        "merged": "com.kandy.pocketguard.app-debug-51:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "com.kandy.pocketguard.app-main-53:/mipmap-xxhdpi/ic_launcher.png"
     },
     {
-        "merged": "com.kandy.pocketguard.app-debug-50:/mipmap-xxhdpi_ic_launcher.png.flat",
-        "source": "com.kandy.pocketguard.app-main-52:/mipmap-xxhdpi/ic_launcher.png"
+        "merged": "com.kandy.pocketguard.app-debug-51:/mipmap-xxhdpi_ic_launcher_round.png.flat",
+        "source": "com.kandy.pocketguard.app-main-53:/mipmap-xxhdpi/ic_launcher_round.png"
     },
     {
-        "merged": "com.kandy.pocketguard.app-debug-50:/mipmap-xxxhdpi_ic_launcher.png.flat",
-        "source": "com.kandy.pocketguard.app-main-52:/mipmap-xxxhdpi/ic_launcher.png"
+        "merged": "com.kandy.pocketguard.app-debug-51:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "com.kandy.pocketguard.app-main-53:/mipmap-xxxhdpi/ic_launcher.png"
     },
     {
-        "merged": "com.kandy.pocketguard.app-debug-50:/mipmap-xhdpi_ic_launcher_round.png.flat",
-        "source": "com.kandy.pocketguard.app-main-52:/mipmap-xhdpi/ic_launcher_round.png"
+        "merged": "com.kandy.pocketguard.app-debug-51:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "com.kandy.pocketguard.app-main-53:/mipmap-xhdpi/ic_launcher.png"
     },
     {
-        "merged": "com.kandy.pocketguard.app-debug-50:/mipmap-xxhdpi_ic_launcher_round.png.flat",
-        "source": "com.kandy.pocketguard.app-main-52:/mipmap-xxhdpi/ic_launcher_round.png"
+        "merged": "com.kandy.pocketguard.app-debug-51:/mipmap-mdpi_ic_launcher_round.png.flat",
+        "source": "com.kandy.pocketguard.app-main-53:/mipmap-mdpi/ic_launcher_round.png"
     },
     {
-        "merged": "com.kandy.pocketguard.app-debug-50:/mipmap-mdpi_ic_launcher_round.png.flat",
-        "source": "com.kandy.pocketguard.app-main-52:/mipmap-mdpi/ic_launcher_round.png"
+        "merged": "com.kandy.pocketguard.app-debug-51:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "com.kandy.pocketguard.app-main-53:/mipmap-hdpi/ic_launcher.png"
     },
     {
-        "merged": "com.kandy.pocketguard.app-debug-50:/mipmap-xxxhdpi_ic_launcher_round.png.flat",
-        "source": "com.kandy.pocketguard.app-main-52:/mipmap-xxxhdpi/ic_launcher_round.png"
+        "merged": "com.kandy.pocketguard.app-debug-51:/mipmap-xxxhdpi_ic_launcher_round.png.flat",
+        "source": "com.kandy.pocketguard.app-main-53:/mipmap-xxxhdpi/ic_launcher_round.png"
     }
 ]

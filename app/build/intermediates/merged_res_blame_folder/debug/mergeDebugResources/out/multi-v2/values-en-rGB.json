@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.kandy.pocketguard.app-mergeDebugResources-48:/values-en-rGB/values-en-rGB.xml",
+            "outputFile": "com.kandy.pocketguard.app-mergeDebugResources-49:/values-en-rGB/values-en-rGB.xml",
             "map": [
                 {
                     "source": "C:\\Users\\kandy\\.gradle\\caches\\transforms-4\\9b8ca90454cb503f94b55bc70af648fe\\transformed\\foundation-release\\res\\values-en-rGB\\values-en-rGB.xml",

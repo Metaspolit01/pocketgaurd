@@ -10,7 +10,7 @@
     <map id="UnusedResources">
         <entry
             name="model"
-            string="string[app_name(U)],style[Theme_PocketGuard(U)];;;;"/>
+            string="mipmap[ic_launcher(U),ic_launcher_round(U)],string[app_name(U)],style[Theme_PocketGuard_Starting(U),Theme_PocketGuard(U),Theme_SplashScreen(R)];3^5^0^4;;;"/>
     </map>
 
 </incidents>
